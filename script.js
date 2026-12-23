@@ -1,0 +1,121 @@
+// Write a function for the player to decide
+// *Use the prompt method for the human to decide*
+
+function getPlayerChoice () {
+    
+    let playersChoice = prompt("Select rock, paper, or scissors");
+
+    while (true) {
+
+        if (playersChoice === null) {
+            
+            return null;
+        }
+
+        const choice = playersChoice.trim().toLowerCase();
+
+        if (
+            choice === "rock" ||
+            choice === "paper" ||
+            choice === "scissors"
+        ) {
+            return choice;
+        }
+
+        playersChoice = prompt("Invalid choice. Please type rock, paper, or scissors");
+    }
+}
+
+// console.log(getPlayerChoice())
+
+// Create a function that shows the computer's choice
+// Return "Rock" "Paper" or "Scissors" at random
+// *Math.random returns a number >= 0 or < 1*
+
+function getComputerChoice () {
+    
+    const randomNumber = Math.floor(Math.random() * 3);
+
+    if (randomNumber === 0) {
+        return "rock";
+    } else if (randomNumber === 1) {
+        return "paper";
+    } else {
+        return "scissors";
+    }
+}
+
+// console.log(getComputerChoice());
+
+// Set the players' scores
+
+let playerScore = 0;
+let computerScore = 0;
+
+// Create a function that compares the two choices
+// Define a parameter for the player's choice and computer's choice
+// The player's choice needs to be case-sensitive
+// i.e. "rock" "ROCK" "Rock" "RoCk" all valid
+// Console.log a message for the outcome
+// i.e. "Paper beats rock! You Win!"
+// Increases the winner's score
+
+function playRound (playerChoice, computerChoice) {
+    
+        console.log(playerChoice);
+        console.log(computerChoice);
+
+        if (playerChoice === computerChoice) {
+            return "It's a draw! Play again";
+        } else if (
+            playerChoice === "rock" && computerChoice === "scissors" || 
+            playerChoice === "paper" && computerChoice === "rock" ||
+            playerChoice === "scissors" && computerChoice === "paper"
+        ) {
+            playerScore ++;
+
+            return `${playerChoice} beats ${computerChoice}! Player's score is: ${playerScore}`;
+        } else {
+            computerScore ++;
+
+            return `${computerChoice} beats ${playerChoice}! Computer's score is: ${computerScore}`;
+        }
+
+        
+}
+
+// Write a function that sets the game to 5 rounds
+// Trigger playRound inside new function
+// Track the score
+// Call playRound 5 times
+// *Functions with variable assign the value to the variable*
+// *Recall the choice funtion to get a new value
+// *Consider loops*
+
+function playGame () {
+    for (let i = 0; i < 5; i++) {
+
+        const playerSelection = getPlayerChoice();
+        const computerSelection = getComputerChoice();
+
+        console.log(playRound(playerSelection, computerSelection));
+    }
+
+    while (playerScore === computerScore) {
+
+        console.log("Tie game! Sudden death...");
+
+        const playerSelection = getPlayerChoice();
+        const computerSelection = getComputerChoice();
+
+        console.log(playRound(playerSelection, computerSelection));
+    }
+    
+    if (playerScore > computerScore) {
+            return `You: ${playerScore}, Computer: ${computerScore}. You win!`;
+        } else {
+            return `Computer: ${computerScore}, You: ${playerScore}. You lose!`;
+        }
+}
+
+console.log(playGame());
