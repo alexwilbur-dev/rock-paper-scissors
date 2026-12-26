@@ -26,8 +26,6 @@ function getPlayerChoice () {
     }
 }
 
-// console.log(getPlayerChoice())
-
 // Create a function that shows the computer's choice
 // Return "Rock" "Paper" or "Scissors" at random
 // *Math.random returns a number >= 0 or < 1*
@@ -45,8 +43,6 @@ function getComputerChoice () {
     }
 }
 
-// console.log(getComputerChoice());
-
 // Set the players' scores
 
 let playerScore = 0;
@@ -62,26 +58,24 @@ let computerScore = 0;
 
 function playRound (playerChoice, computerChoice) {
     
-        console.log(playerChoice);
-        console.log(computerChoice);
+    console.log(playerChoice);
+    console.log(computerChoice);
 
-        if (playerChoice === computerChoice) {
+    if (playerChoice === computerChoice) {
             return "It's a draw! Play again";
-        } else if (
-            playerChoice === "rock" && computerChoice === "scissors" || 
-            playerChoice === "paper" && computerChoice === "rock" ||
-            playerChoice === "scissors" && computerChoice === "paper"
-        ) {
-            playerScore ++;
+    } else if (
+         playerChoice === "rock" && computerChoice === "scissors" || 
+         playerChoice === "paper" && computerChoice === "rock" ||
+         playerChoice === "scissors" && computerChoice === "paper"
+    ) {
+         playerScore ++;
 
-            return `${playerChoice} beats ${computerChoice}! Player's score is: ${playerScore}`;
-        } else {
-            computerScore ++;
+         return `${playerChoice} beats ${computerChoice}! Player's score is: ${playerScore}`;
+    } else {
+        computerScore ++;
 
-            return `${computerChoice} beats ${playerChoice}! Computer's score is: ${computerScore}`;
-        }
-
-        
+        return `${computerChoice} beats ${playerChoice}! Computer's score is: ${computerScore}`;
+    }
 }
 
 // Write a function that sets the game to 5 rounds
@@ -92,30 +86,48 @@ function playRound (playerChoice, computerChoice) {
 // *Recall the choice funtion to get a new value
 // *Consider loops*
 
-function playGame () {
-    for (let i = 0; i < 5; i++) {
+// function playGame () {
 
-        const playerSelection = getPlayerChoice();
-        const computerSelection = getComputerChoice();
+//     // If the number of rounds is less than 5 play the next round
+//     for (let i = 0; i < 5; i++) {
 
-        console.log(playRound(playerSelection, computerSelection));
-    }
+//         const playerSelection = getPlayerChoice();
+//         const computerSelection = getComputerChoice();
 
-    while (playerScore === computerScore) {
+//         console.log(playRound(playerSelection, computerSelection));
+//     }
 
-        console.log("Tie game! Sudden death...");
+//     // If the scores are tied after 5 rounds play until there's a winner
+//     while (playerScore === computerScore) { 
 
-        const playerSelection = getPlayerChoice();
-        const computerSelection = getComputerChoice();
+//         console.log("Tie game! Sudden death...");
 
-        console.log(playRound(playerSelection, computerSelection));
-    }
+//         const playerSelection = getPlayerChoice();
+//         const computerSelection = getComputerChoice();
+
+//         console.log(playRound(playerSelection, computerSelection));
+//     }
     
-    if (playerScore > computerScore) {
-            return `You: ${playerScore}, Computer: ${computerScore}. You win!`;
-        } else {
-            return `Computer: ${computerScore}, You: ${playerScore}. You lose!`;
-        }
-}
+//     // Show the scores at the end
+//     if (playerScore > computerScore) {
+//         return `You: ${playerScore}, Computer: ${computerScore}. You win!`;
+//     } else {
+//         return `Computer: ${computerScore}, You: ${playerScore}. You lose!`;        
+//     }
+// }
 
-console.log(playGame());
+// console.log(playGame());
+
+// create rock, paper, scissors buttons
+// call playRound and set playerSelection to it's given button
+
+const body = document.querySelector("body");
+
+const rock = document.createElement("button");
+rock.textContent = "Rock";
+const paper = document.createElement("button");
+paper.textContent = "Paper";
+const scissors = document.createElement("button");
+scissors.textContent = "Scissors";
+
+body.after(rock, paper, scissors);
