@@ -33,98 +33,90 @@ let computersChoice = document.createElement("div");
 computersChoice.textContent = "Computer's Choice:";
 
 // Append elements to the body
-body.append(playersScore, computersScore, message, rock, paper, scissors, playersChoice, computersChoice);
-
-
+body.append(message, playersScore, computersScore, rock, paper, scissors, playersChoice, computersChoice);
 
 // On click set the variable to the given choice
 rock.addEventListener("click", () => {
     playerChoice = "Rock";
     playersChoice.textContent = `Player's Choice: ${playerChoice}`;
-
-   function getComputerChoice () {
-    
-        const randomNumber = Math.floor(Math.random() * 3);
-
-        if (randomNumber === 0) {
-            computerChoice = "Rock";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        } else if (randomNumber === 1) {
-            computerChoice = "Paper";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        } else {
-            computerChoice = "Scissors";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        }
-
-        if (playerChoice === computerChoice) {
-            message.textContent = "It's a draw! Play again..."
-        } else if (
-            playerChoice === "Rock" && computerChoice === "Scissors" ||
-            playerChoice === "Paper" && computerChoice === "Rock" ||
-            playerChoice === "Scissors" && computerChoice === "Paper"
-            
-        ) {
-            playerScore ++;
-            playersScore.textContent = `Player: ${playerScore}`;
-            message.textContent = "";
-        } else {
-            computerScore ++;
-            computersScore.textContent = `Computer: ${computerScore}`;
-            message.textContent = "";
-        }
-    }
-
-    return getComputerChoice();
-
-    
 });
 
 paper.addEventListener("click", () => {
     playerChoice = "Paper";
     playersChoice.textContent = `Player's Choice: ${playerChoice}`;
-
-    function getComputerChoice () {
-    
-        const randomNumber = Math.floor(Math.random() * 3);
-
-        if (randomNumber === 0) {
-            computerChoice = "Rock";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        } else if (randomNumber === 1) {
-            computerChoice = "Paper";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        } else {
-            computerChoice = "Scissors";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        }
-    }
-
-    return getComputerChoice();
 });
 
 scissors.addEventListener("click", () => {
     playerChoice = "Scissors";
     playersChoice.textContent = `Player's Choice: ${playerChoice}`;
+});
 
-    function getComputerChoice () {
+function getComputerChoice () {
     
-        const randomNumber = Math.floor(Math.random() * 3);
+    const randomNumber = Math.floor(Math.random() * 3);
 
-        if (randomNumber === 0) {
-            computerChoice = "Rock";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        } else if (randomNumber === 1) {
-            computerChoice = "Paper";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        } else {
-            computerChoice = "Scissors";
-            computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
-        }
+    if (randomNumber === 0) {
+        computerChoice = "Rock";
+        computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
+    } else if (randomNumber === 1) {
+        computerChoice = "Paper";
+        computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
+    } else {
+        computerChoice = "Scissors";
+        computersChoice.textContent = `Computer's Choice: ${computerChoice}`;
+    }
+}
+
+function disableButton () {
+    
+    document.querySelectorAll("button").forEach((button) => {
+        button.disabled = true;
+    })
+    
+    setTimeout (() => {
+        body.insertBefore(rock, playersScore);
+        rock.disabled = false;
+        rock.textContent = "Play Again";
+        rock.addEventListener ("click", () => {
+            location.reload();
+        })
+        paper.remove();
+        scissors.remove();
+    }, 2000);
+}
+
+function playRound () {
+
+    if (playerChoice === "Rock" && computerChoice === "Scissors" ||
+        playerChoice === "Paper" && computerChoice === "Rock" ||
+        playerChoice === "Scissors" && computerChoice === "Paper"
+    ){
+        playerScore ++;
+        playersScore.textContent = `Player: ${playerScore}`;
+        message.textContent = ""; 
+    } else {
+        computerScore ++;
+        computersScore.textContent = `Computer: ${computerScore}`;
+        message.textContent = "";
     }
 
-    return getComputerChoice();
-});
+    if (playerScore === 5) {
+        message.textContent = "You win!";
+        disableButton ();
+    } else if (computerScore === 5) {
+        message.textContent = "You lose.";
+        disableButton ();
+    } else {
+        message.textContent = "";
+    }
+}
+
+document.querySelectorAll("button").forEach((button) => {
+    button.addEventListener ("click", () => {
+        getComputerChoice ();
+        playRound ();
+    })
+})
 
 
 
