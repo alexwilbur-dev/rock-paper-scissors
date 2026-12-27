@@ -1,30 +1,65 @@
+// create rock, paper, scissors buttons
+
+const body = document.querySelector("body");
+
+const rock = document.createElement("button");
+rock.textContent = "Rock";
+const paper = document.createElement("button");
+paper.textContent = "Paper";
+const scissors = document.createElement("button");
+scissors.textContent = "Scissors";
+
+body.append(rock, paper, scissors);
+
+// Set a variable to record the choices
+
+let choice = "";
+
+// On click set the variable to the given choice
+
+rock.addEventListener("click", () => {
+    choice = "Rock";
+    alert(choice);
+});
+
+paper.addEventListener("click", () => {
+    choice = "Paper";
+    alert(choice);
+});
+
+scissors.addEventListener("click", () => {
+    choice = "Scissors";
+    alert(choice);
+});
+
 // Write a function for the player to decide
 // *Use the prompt method for the human to decide*
 
-function getPlayerChoice () {
-    
-    let playersChoice = prompt("Select rock, paper, or scissors");
+// function getPlayerChoice () {
 
-    while (true) {
+    // while (true) {
 
-        if (playersChoice === null) {
+        // if (playersChoice === null) {
             
-            return null;
-        }
+        //     return null;
+        // }
 
-        const choice = playersChoice.trim().toLowerCase();
+        // const choice = playersChoice.trim().toLowerCase();
 
-        if (
-            choice === "rock" ||
-            choice === "paper" ||
-            choice === "scissors"
-        ) {
-            return choice;
-        }
+        // if (
+        //     choice === "rock" ||
+        //     choice === "paper" ||
+        //     choice === "scissors"
+        // ) {
+        //     return choice;
+        // }
 
-        playersChoice = prompt("Invalid choice. Please type rock, paper, or scissors");
-    }
-}
+        // playersChoice = prompt("Invalid choice. Please type rock, paper, or scissors");
+    // }
+
+// }
+
+// alert(getPlayerChoice);
 
 // Create a function that shows the computer's choice
 // Return "Rock" "Paper" or "Scissors" at random
@@ -118,16 +153,15 @@ function playRound (playerChoice, computerChoice) {
 
 // console.log(playGame());
 
-// create rock, paper, scissors buttons
 // call playRound and set playerSelection to it's given button
 
-const body = document.querySelector("body");
+// function buttonSelect () {
 
-const rock = document.createElement("button");
-rock.textContent = "Rock";
-const paper = document.createElement("button");
-paper.textContent = "Paper";
-const scissors = document.createElement("button");
-scissors.textContent = "Scissors";
+//     const playerSelection = getPlayerChoice();
+//     const computerSelection = getComputerChoice();
 
-body.after(rock, paper, scissors);
+//     if (rock.addEventListener("click")) {
+//         // return playRound(pl);
+//         return alert(playRound(playerSelection, computerSelection));
+//     }
+// }
