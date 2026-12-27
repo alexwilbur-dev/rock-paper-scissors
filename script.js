@@ -87,13 +87,17 @@ function disableButton () {
 
 function playRound () {
 
-    if (playerChoice === "Rock" && computerChoice === "Scissors" ||
+    if (playerChoice === computerChoice) {
+        message.textContent = "";
+    } else if (
+        playerChoice === "Rock" && computerChoice === "Scissors" ||
         playerChoice === "Paper" && computerChoice === "Rock" ||
         playerChoice === "Scissors" && computerChoice === "Paper"
-    ){
+    ) {
         playerScore ++;
         playersScore.textContent = `Player: ${playerScore}`;
-        message.textContent = ""; 
+         
+        
     } else {
         computerScore ++;
         computersScore.textContent = `Computer: ${computerScore}`;
